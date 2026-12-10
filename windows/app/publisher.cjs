@@ -57,9 +57,9 @@ async function scan(item,first=false){
 }
 function update(item,data){
  item.infoConfirmed=true;
- const d={month:'',year:'',...item.form};
+ const d={month:'',year:'',access:'',terms:'',...item.form};
  for(const key of Object.keys(d))if(typeof d[key]==='string'&&typeof data[key]==='string')d[key]=data[key].trim();
- d.editable=!!data.editable;
+ d.editable=d.access==='open'||(d.access==='paid'&&!!data.editable);
  d.deps=data.deps.map(v=>({name:clean(v.name),url:clean(v.url),setup:clean(v.setup)}));
  if(JSON.stringify(d)===JSON.stringify(item.form))return;
  const f=path.join(item.dir,'listing.json');
@@ -76,8 +76,11 @@ function brief(item){
 }
 function validate(d){
  for(const k of ['name','version','entry','os','author','category','summary','guide','requirements'])if(!clean(d[k]))throw Error('请补全作品资料、使用说明和费用信息。');
- pricing(d);
- if(d.editable&&!d.source)throw Error('请填写源码在包内的位置。');
+ const plans=pricing(d);
+ if(!['open','paid','closed'].includes(d.access))throw Error('请选择源码交付方式。');
+ if(d.access==='paid'&&!Object.keys(plans).length)throw Error('付费源码至少需要一种订阅或买断价格。');
+ if(d.access!=='closed'&&!d.terms?.trim())throw Error('请填写许可证或授权条款。');
+ if(d.access!=='closed'&&!d.source)throw Error('请填写源码在包内的位置。');
 }
 function pricing(d){
  const plans={};
@@ -93,7 +96,7 @@ function product(d){
  validate(d);
  const price=Number(d.price).toFixed(2);
  return {name:d.name,version:d.version,os:d.os,author:d.author,category:d.category,summary:d.summary,requirements:d.requirements,
- guide:d.guide,plans:pricing(d),priceCents:Math.round(Number(price)*100),editable:d.editable,source:d.editable?d.source:''};
+ guide:d.guide,deps:d.deps||[],plans:pricing(d),priceCents:Math.round(Number(price)*100),access:d.access,terms:d.access==='closed'?'':d.terms,editable:d.editable,source:d.access!=='closed'?d.source:''};
 }
 
 const targets = require('./targets.cjs');
@@ -104,7 +107,7 @@ async function build(item,home,selected=['original']){
  const d=item.form;validate(d);
  await scan(item);
  if(item.report.blockers)throw Error('仍有阻塞，请查看检查结果。');
- if(d.editable){
+ if(d.access!=='closed'){
   const src=path.resolve(item.dir,d.source),rel=path.relative(item.dir,src);
   if(rel.startsWith('..')||path.isAbsolute(rel)||!fs.existsSync(src))throw Error('请检查包内源码位置。根目录可填 .');
  }
@@ -124,6 +127,7 @@ async function buildOne(item,home,{target,form:d,files,templates}) {
  const inventory={files};
  const plan={target,id:'EZao',sources:{app:item.dir},listing:{...listing(d),author:d.author,category:d.category,description:d.summary,guide:d.guide,requirements:d.requirements},files:inventory.files.filter(f=>f.toLowerCase()!=='listing.json').map(file=>({source:'app',file})),templates};
  const help=[d.name+' '+d.version,d.summary,'适用系统：'+d.os,'启动入口：'+d.entry,d.guide,d.requirements,...d.deps.map(v=>v.name+' '+v.setup+' '+v.url)];
+ help.push(d.access==='closed'?'仅提供应用使用权。':'源码授权 '+d.terms);
  if(d.editable)help.push('自定义修改：备份整个目录，用自己的 AI 打开副本。源码位置为 '+d.source+'。修改前请确认作品授权范围。');
  let name='易造使用指南.txt';
  while(inventory.files.some(f=>f.toLowerCase()===name.toLowerCase()))name='新'+name;

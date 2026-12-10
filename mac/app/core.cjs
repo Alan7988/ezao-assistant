@@ -65,7 +65,8 @@ function fingerprint(dir){
  return map;
 }
 async function sendDraft(zip,meta,market='http://127.0.0.1:19846',resume={}){
- const {token,billingVersion}=await (await fetch(market+'/api/catalog')).json();
+ const {token,billingVersion,accessVersion}=await (await fetch(market+'/api/catalog')).json();
+ if(accessVersion!==1)throw Error('请更新并重启易造市集以支持源码授权。');
  if(!token)throw Error('请先打开本地易造市集');
  if(Object.keys(meta.plans||{}).length&&billingVersion!==1)throw Error('当前市集不支持新定价。请更新并重启易造市集后再送审。');
  async function post(endpoint,body){
@@ -78,4 +79,12 @@ async function sendDraft(zip,meta,market='http://127.0.0.1:19846',resume={}){
  await post(id+'/submit','{}');
  return id;
 }
-module.exports={fileHash,read,write,inventory,versionCopy,run,fingerprint,sendDraft};
+async function sendGitDraft(meta,git,market,id){
+ const {token,gitPublishing,accessVersion}=await (await fetch(market+'/api/catalog')).json();
+ if(!token||gitPublishing!==1||accessVersion!==1)throw Error('请启动新版易造市集。');
+ const r=await fetch(market+'/api/git-submit',{method:'POST',headers:{origin:market,'x-market':token},redirect:'error',body:JSON.stringify({...meta,git,requestId:id})});
+ const value=await r.json();
+ if(!r.ok)throw Error(value.error||'送审失败');
+ return value.id;
+}
+module.exports={sendGitDraft,fileHash,read,write,inventory,versionCopy,run,fingerprint,sendDraft};

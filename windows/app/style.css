@@ -48,3 +48,77 @@ main{overflow:auto;overflow-wrap:anywhere}.bar,.heading,nav,.row{display:flex;al
 #shelfCards [data-op=import]{background:#24272c;color:white;margin:4px}#shelfCards details button{margin:3px 4px 3px 0}
 
 .infoHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.infoHead h3{margin:0}.suggestion{grid-column:1/-1;background:#fff6e9;border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}.suggestion small{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.suggestion button{flex:none}#infoStatus{line-height:1.8}#form textarea[name=requirements],#form textarea[name=guide]{min-height:145px}
+
+#gitVersion{padding:16px;margin:12px 0;background:#fff7ed;border:1px solid #ecd6bc;border-radius:12px}#gitVersion p{margin:6px 0 10px}
+
+#githubDialog{width:min(540px,90vw);padding:28px;border:1px solid #e3e5e8;border-radius:18px;color:#202329;box-shadow:0 24px 80px #0003}
+#githubDialog::backdrop{background:#16191e77}
+#githubDialog label{display:block;margin:18px 0 8px;font-weight:600}
+#githubDialog select{display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #ced3da;border-radius:9px;background:#fff;color:#222;font:inherit}
+#githubDialog .ghActions{display:flex;gap:8px}
+#ghStatus{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#ghImport{width:100%}
+
+#githubDialog{max-height:90vh;overflow:auto}
+#githubDialog section{padding:0;border:0;margin-top:18px}
+#githubDialog input{width:100%;margin-top:7px;padding:10px;border-radius:8px;border:1px solid #ced3da}
+#githubDialog pre{max-height:160px;overflow:auto;padding:12px;background:#f4f5f7;border-radius:9px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#githubDialog details{margin:10px 0}#githubDialog summary{cursor:pointer}
+#uploadPath,#uploadUrl{overflow-wrap:anywhere}#uploadBound{margin-bottom:14px}
+#uploadPush,#ghImport{margin-top:12px;width:100%}
+
+#githubDialog #uploadReview h3{margin:15px 0 6px}#githubDialog #ghStatus{margin:12px 0 0}aside button.import+button.import{margin-top:7px}
+
+#projects .projectRow{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;gap:2px;margin-bottom:4px}
+#projects .projectRow button{min-width:0;margin:0}
+#projects .sidebarRemove{padding:8px 4px;text-align:center;font-size:12px;color:#ffb39d}
+#projects .sidebarRemove:hover,#projects .sidebarRemove:focus-visible{background:#643729;color:white}
+
+#githubDialog #uploadShelf{display:none}
+#sourceTiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;max-height:258px;overflow:auto;margin:12px 0}
+#sourceTiles button{display:flex;align-items:center;gap:11px;text-align:left;padding:11px;border-radius:12px;min-width:0;background:white;color:#22252b;border:1px solid #dfe2e7}
+#sourceTiles button:hover{border-color:#eb8869}
+#sourceTiles button[aria-pressed=true]{background:#fff4ee;border-color:#ed673d;box-shadow:inset 0 0 0 1px #ed673d}
+#sourceTiles img,#sourceTiles .tileFallback{width:36px;height:36px;flex:none;object-fit:contain;border-radius:9px}
+#sourceTiles .tileFallback{display:grid;place-items:center;background:#fbe4ce;color:#864822;font-size:18px}
+#sourceTiles strong,#sourceTiles small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sourceTiles small{margin-top:3px;color:#646a74;font-weight:400}
+#sourceTiles .tileText{min-width:0}
+.ghMark{width:18px;height:18px;vertical-align:-4px;margin-right:7px}
+#githubDialog h2 .ghMark{width:25px;height:25px}
+
+.batchRow{border-top:1px solid #ddd;padding:14px 0;overflow-wrap:anywhere}
+#githubDialog .batchRow label{margin:8px 0}
+#githubDialog .batchRow p{font-size:12px;color:#646a74;margin:5px 0}
+#sourceTiles button[aria-pressed=true]::after{content:'✓';margin-left:auto;color:#bb421d;font-weight:bold}
+#githubDialog [hidden]{display:none!important}
+
+#sourceTiles small{white-space:normal;overflow-wrap:anywhere}#uploadPath{overflow-wrap:anywhere}#sourceTiles{max-height:320px}
+
+#sourceTiles{max-height:360px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sourceGroup{min-width:0;border:1px solid #dedfe3;border-radius:14px;padding:13px;background:white}
+.sourceGroup.selected{border-color:#ed714c;background:#fff9f6}
+.sourceHead,.sourceVersions{display:flex;align-items:center;gap:10px}
+.sourceHead{cursor:pointer}
+.sourceVersions{margin-top:12px;gap:6px;flex-wrap:wrap}
+#sourceTiles .sourceVersions button{padding:6px 10px;font-size:13px;gap:6px;white-space:normal;overflow-wrap:anywhere;border-radius:8px}
+
+.accessBox{border:1px solid #e2d9cf;border-radius:14px;padding:18px;margin:20px 0;background:#fffcf7;min-width:0}
+.accessBox legend{font-weight:700;padding:0 7px}
+.accessBox select{display:block;width:100%;padding:12px;border:1px solid #d6dbe3;border-radius:9px;background:white;color:#202328;font:inherit;margin-top:7px}
+.accessBox p{font-size:14px;line-height:1.7;color:#574f47}
+.accessBox [hidden],label[hidden]{display:none!important}
+
+.softwareRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;overflow-wrap:anywhere}
+.softwareRow small{color:#626873}
+.softwareRow button{margin-left:auto;padding:7px 12px;color:#923711;background:#fff4ec;border:1px solid #efbca4}
+.softwareRow button[hidden]{display:none!important}
+.dep .depLinks{grid-column:1/-1}
+.dep .depLinks button{grid-area:auto}
+#gitTools:not(:empty){background:#fff7ef;border:1px solid #efc8ab;border-radius:12px;padding:10px 14px;margin-top:16px}
+
+#softwareDialog{width:min(530px,90vw);max-height:86vh;overflow:auto;padding:26px;border:1px solid #ddd;border-radius:18px;color:#202328}
+#softwareDialog::backdrop{background:#16191e77}
+#softwareDialog p{line-height:1.65;color:#555e69}
+#softwareList{margin-top:12px}
+#softwareList .softwareRow{border-top:1px solid #eee;padding:11px 0}
